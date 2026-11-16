@@ -1,0 +1,214 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --page-bg: #000;
+  --surface: #182335;
+  --code-bg: #000619;
+  --border: #29364a;
+  --blue: #60a5fa;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 22px 12px 42px;
+  background: var(--page-bg);
+  color: #f8fafc;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+  width: min(100%, 620px);
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 24px;
+  color: #b8d9ff;
+  text-align: center;
+  font-size: clamp(29px, 5.5vw, 43px);
+  font-weight: 800;
+  text-shadow: 0 0 3px #60a5fa, 0 0 11px rgba(59,130,246,.85);
+}
+
+.effects {
+  display: grid;
+  gap: 18px;
+  padding: 12px;
+  background: #0b1423;
+}
+
+.effect-card {
+  overflow: hidden;
+  border: 1px solid #27354a;
+  border-radius: 23px;
+  background: var(--surface);
+}
+
+.effect-card h2 {
+  min-height: 58px;
+  margin: 0;
+  padding: 20px 22px;
+  border-bottom: 1px solid #29364a;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.preview {
+  min-height: 270px;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  background: var(--surface);
+}
+
+.demo {
+  position: relative;
+  isolation: isolate;
+  width: 140px;
+  height: 140px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  font: 700 17px Arial, sans-serif;
+  cursor: pointer;
+  transition: transform .35s ease, box-shadow .35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.demo:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 6px;
+}
+
+/* 1. Ripple Effect — visible declarations preserved */
+.ripple {
+  overflow: hidden;
+  background: #22c55e;
+}
+.ripple::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.23);
+  transform: translate(-50%, -50%);
+  transition: .6s;
+}
+.ripple:hover::before,
+.ripple:focus-visible::before {
+  width: 250px;
+  height: 250px;
+}
+
+/* 2. Rotating Border — visible declarations preserved */
+.rotate-wrap {
+  width: 140px;
+  height: 140px;
+  overflow: hidden;
+  background: #0b1423;
+}
+.rotate-wrap::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#00e5ff, #ff00aa, #00ff88, #ffaa00, #00e5ff);
+  animation: spin 3s linear infinite;
+}
+.rotate-wrap::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 50%;
+  background: #0b1423;
+}
+.rotate-wrap span { position: relative; z-index: 1; }
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 3. Pulse Ring — visible declarations preserved */
+.pulse {
+  background: #ef3038;
+}
+.pulse:hover,
+.pulse:focus-visible {
+  animation: pulseRing 1.4s infinite;
+}
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(239,48,56,.55); }
+  70% { box-shadow: 0 0 0 30px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* 4. Floating Bubble — visible declarations preserved */
+.float {
+  background: #3478ed;
+}
+.float:hover,
+.float:focus-visible {
+  transform: translateY(-12px);
+  box-shadow: 0 15px 30px rgba(59,130,246,.5);
+}
+
+/* 5. Neon Glow — visible declarations preserved */
+.glow {
+  border: 2px solid #00bfa5;
+  background: #0b1423;
+  color: #f8fafc;
+}
+.glow:hover,
+.glow:focus-visible {
+  box-shadow:
+    0 0 10px #00ffcc,
+    0 0 25px #00ffcc,
+    0 0 50px #00ffcc,
+    0 0 80px #00ffcc;
+}
+
+pre {
+  min-height: 190px;
+  margin: 0;
+  padding: 24px 22px;
+  overflow-x: auto;
+  border-top: 1px solid #29364a;
+  border-radius: 0 0 22px 22px;
+  background: var(--code-bg);
+  color: #75b9ed;
+  font: 14px/1.65 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+code { font: inherit; }
+
+@media (max-width: 520px) {
+  body { padding: 18px 8px 28px; }
+  .effects { padding: 8px; gap: 13px; }
+  .effect-card { border-radius: 18px; }
+  .effect-card h2 { min-height: 50px; padding: 16px; font-size: 18px; }
+  .preview { min-height: 220px; }
+  .demo { width: 124px; height: 124px; }
+  pre { min-height: 160px; padding: 18px 15px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 3s !important;
+    transition-duration: .01ms !important;
+  }
+}

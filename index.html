@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>CSS Button Animation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>CSS Button Animation</h1>
+
+    <section class="effects" aria-label="CSS button animation examples">
+      <article class="effect-card">
+        <h2>Ripple Effect</h2>
+        <div class="preview">
+          <button class="demo ripple" type="button">Ripple</button>
+        </div>
+        <pre><code>.ripple {
+  background: #22c55e;
+}
+
+.ripple::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  transition: .6s;
+}
+
+.ripple:hover::before {
+  width: 250px;
+  height: 250px;
+}</code></pre>
+      </article>
+
+      <article class="effect-card">
+        <h2>Rotating Border</h2>
+        <div class="preview">
+          <button class="demo rotate-wrap" type="button"><span>Rotate</span></button>
+        </div>
+        <pre><code>.rotate-wrap::before {
+  background: conic-gradient(
+    #00e5ff, #ff00aa, #00ff88, #ffaa00
+  );
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}</code></pre>
+      </article>
+
+      <article class="effect-card">
+        <h2>Pulse Ring</h2>
+        <div class="preview">
+          <button class="demo pulse" type="button">Pulse</button>
+        </div>
+        <pre><code>.pulse:hover {
+  animation: pulseRing 1.4s infinite;
+}
+
+@keyframes pulseRing {
+  70% {
+    box-shadow:
+      0 0 0 30px transparent;
+  }
+}</code></pre>
+      </article>
+
+      <article class="effect-card">
+        <h2>Floating Bubble</h2>
+        <div class="preview">
+          <button class="demo float" type="button">Float</button>
+        </div>
+        <pre><code>.float:hover {
+  transform: translateY(-12px);
+
+  box-shadow:
+    0 15px 30px rgba(59,130,246,.5);
+}</code></pre>
+      </article>
+
+      <article class="effect-card">
+        <h2>Neon Glow</h2>
+        <div class="preview">
+          <button class="demo glow" type="button">Glow</button>
+        </div>
+        <pre><code>.glow:hover {
+  box-shadow:
+    0 0 10px #00ffcc,
+    0 0 25px #00ffcc,
+    0 0 50px #00ffcc,
+    0 0 80px #00ffcc;
+}</code></pre>
+      </article>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
